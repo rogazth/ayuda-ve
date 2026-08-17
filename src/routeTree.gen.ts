@@ -9,11 +9,30 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as PersonasDesaparecidasRouteImport } from './routes/personas-desaparecidas'
+import { Route as NumerosEmergenciaVenezuelaRouteImport } from './routes/numeros-emergencia-venezuela'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as MediaSplatRouteImport } from './routes/media.$'
 import { Route as ApiScrapeRouteImport } from './routes/api.scrape'
 import { Route as ApiReportsIdPhotosRouteImport } from './routes/api.reports.$id.photos'
 
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PersonasDesaparecidasRoute = PersonasDesaparecidasRouteImport.update({
+  id: '/personas-desaparecidas',
+  path: '/personas-desaparecidas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NumerosEmergenciaVenezuelaRoute =
+  NumerosEmergenciaVenezuelaRouteImport.update({
+    id: '/numeros-emergencia-venezuela',
+    path: '/numeros-emergencia-venezuela',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -37,12 +56,18 @@ const ApiReportsIdPhotosRoute = ApiReportsIdPhotosRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/numeros-emergencia-venezuela': typeof NumerosEmergenciaVenezuelaRoute
+  '/personas-desaparecidas': typeof PersonasDesaparecidasRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/scrape': typeof ApiScrapeRoute
   '/media/$': typeof MediaSplatRoute
   '/api/reports/$id/photos': typeof ApiReportsIdPhotosRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/numeros-emergencia-venezuela': typeof NumerosEmergenciaVenezuelaRoute
+  '/personas-desaparecidas': typeof PersonasDesaparecidasRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/scrape': typeof ApiScrapeRoute
   '/media/$': typeof MediaSplatRoute
   '/api/reports/$id/photos': typeof ApiReportsIdPhotosRoute
@@ -50,20 +75,48 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/numeros-emergencia-venezuela': typeof NumerosEmergenciaVenezuelaRoute
+  '/personas-desaparecidas': typeof PersonasDesaparecidasRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/scrape': typeof ApiScrapeRoute
   '/media/$': typeof MediaSplatRoute
   '/api/reports/$id/photos': typeof ApiReportsIdPhotosRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/api/scrape' | '/media/$' | '/api/reports/$id/photos'
+  fullPaths:
+    | '/'
+    | '/numeros-emergencia-venezuela'
+    | '/personas-desaparecidas'
+    | '/sitemap.xml'
+    | '/api/scrape'
+    | '/media/$'
+    | '/api/reports/$id/photos'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/api/scrape' | '/media/$' | '/api/reports/$id/photos'
-  id: '__root__' | '/' | '/api/scrape' | '/media/$' | '/api/reports/$id/photos'
+  to:
+    | '/'
+    | '/numeros-emergencia-venezuela'
+    | '/personas-desaparecidas'
+    | '/sitemap.xml'
+    | '/api/scrape'
+    | '/media/$'
+    | '/api/reports/$id/photos'
+  id:
+    | '__root__'
+    | '/'
+    | '/numeros-emergencia-venezuela'
+    | '/personas-desaparecidas'
+    | '/sitemap.xml'
+    | '/api/scrape'
+    | '/media/$'
+    | '/api/reports/$id/photos'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  NumerosEmergenciaVenezuelaRoute: typeof NumerosEmergenciaVenezuelaRoute
+  PersonasDesaparecidasRoute: typeof PersonasDesaparecidasRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ApiScrapeRoute: typeof ApiScrapeRoute
   MediaSplatRoute: typeof MediaSplatRoute
   ApiReportsIdPhotosRoute: typeof ApiReportsIdPhotosRoute
@@ -71,6 +124,27 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/personas-desaparecidas': {
+      id: '/personas-desaparecidas'
+      path: '/personas-desaparecidas'
+      fullPath: '/personas-desaparecidas'
+      preLoaderRoute: typeof PersonasDesaparecidasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/numeros-emergencia-venezuela': {
+      id: '/numeros-emergencia-venezuela'
+      path: '/numeros-emergencia-venezuela'
+      fullPath: '/numeros-emergencia-venezuela'
+      preLoaderRoute: typeof NumerosEmergenciaVenezuelaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -104,6 +178,9 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  NumerosEmergenciaVenezuelaRoute: NumerosEmergenciaVenezuelaRoute,
+  PersonasDesaparecidasRoute: PersonasDesaparecidasRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   ApiScrapeRoute: ApiScrapeRoute,
   MediaSplatRoute: MediaSplatRoute,
   ApiReportsIdPhotosRoute: ApiReportsIdPhotosRoute,
